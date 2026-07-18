@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - ShopEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>ShopEasy</h2>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart 🛒</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="featured">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <h3 id="total"></h3>
+
+        <button onclick="window.location.href='checkout.html'">
+    Proceed to Checkout
+</button>
+
+<br><br>
+
+<button onclick="clearCart()">
+    Clear Cart
+</button>
+
+    </section>
+
+    <script src="js/cart.js"></script>
+
+    <script>
+
+        function displayCart() {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let output = "";
+
+            let total = 0;
+
+            if (cart.length === 0) {
+
+                output = "<h3>Your cart is empty.</h3>";
+
+            } else {
+
+                cart.forEach((item, index) => {
+
+                    output += `
+                    <div class="card">
+                        <h3>${item.name}</h3>
+                        <p>Price: ₹${item.price}</p>
+
+                        <button onclick="removeItem(${index})">
+                            Remove
+                        </button>
+                    </div>
+                    `;
+
+                    total += item.price;
+
+                });
+
+            }
+
+            document.getElementById("cartItems").innerHTML = output;
+            document.getElementById("total").innerHTML = "Total: ₹" + total;
+
+        }
+
+        function removeItem(index) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            cart.splice(index, 1);
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            displayCart();
+
+        }
+
+        function clearCart() {
+
+            localStorage.removeItem("cart");
+
+            displayCart();
+
+        }
+
+        displayCart();
+
+    </script>
+    <script src="js/user.js"></script>
+
+</body>
+
+</html>

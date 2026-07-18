@@ -1,0 +1,642 @@
+:root{
+    --ink:#171A3D;
+    --ink-soft:#262A54;
+    --cloud:#F5F6FA;
+    --paper:#FFFFFF;
+    --marigold:#FFA630;
+    --marigold-dark:#E8901A;
+    --signal:#EF4565;
+    --mint:#12B886;
+    --text:#2E3148;
+    --text-soft:#6B7086;
+    --line:#E3E5EF;
+    --radius:16px;
+    --shadow:0 12px 28px rgba(23,26,61,.10);
+    --shadow-hover:0 18px 36px rgba(23,26,61,.16);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--cloud);
+    color:var(--text);
+    font-family:'Inter', Arial, Helvetica, sans-serif;
+    line-height:1.5;
+}
+
+h1, h2, h3{
+    font-family:'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing:-0.02em;
+}
+
+a{
+    color:inherit;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+    outline:3px solid var(--marigold);
+    outline-offset:2px;
+}
+
+/* ---------------- Navbar ---------------- */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    background:var(--ink);
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+
+nav h2{
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.nav-emoji{
+    font-size:22px;
+}
+
+nav ul{
+    display:flex;
+    align-items:center;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:28px;
+}
+
+nav ul li a{
+    position:relative;
+    color:#E7E8F4;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    padding-bottom:4px;
+    transition:color .25s ease;
+}
+
+nav ul li a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-2px;
+    width:0;
+    height:2px;
+    background:var(--marigold);
+    transition:width .25s ease;
+}
+
+nav ul li a:hover{
+    color:#ffffff;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+/* ---------------- Hero ---------------- */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+    padding:90px 10%;
+    background:
+        radial-gradient(1100px 500px at 85% -10%, rgba(255,166,48,.14), transparent 60%),
+        linear-gradient(180deg, #FBFCFF 0%, var(--cloud) 100%);
+    min-height:78vh;
+}
+
+.hero-text{
+    width:52%;
+}
+
+.hero-text h1{
+    font-size:52px;
+    font-weight:700;
+    line-height:1.12;
+    margin-bottom:18px;
+    color:var(--ink);
+}
+
+.hero-text h3{
+    font-family:'Inter', sans-serif;
+    color:var(--signal);
+    font-weight:700;
+    font-size:18px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:17px;
+    line-height:1.75;
+    color:var(--text-soft);
+    margin-bottom:34px;
+    max-width:520px;
+}
+
+.hero-image{
+    width:42%;
+    text-align:center;
+    position:relative;
+}
+
+/* Signature: a rotated price-tag shape peeking behind the hero image */
+.hero-image::before{
+    content:"";
+    position:absolute;
+    top:-26px;
+    left:-30px;
+    width:190px;
+    height:120px;
+    background:var(--marigold);
+    clip-path:polygon(0% 15%, 68% 15%, 100% 50%, 68% 85%, 0% 85%);
+    transform:rotate(-10deg);
+    z-index:0;
+}
+
+.hero-image::after{
+    content:"";
+    position:absolute;
+    top:8px;
+    left:6px;
+    width:16px;
+    height:16px;
+    background:var(--cloud);
+    border-radius:50%;
+    z-index:1;
+    transform:rotate(-10deg);
+}
+
+.hero-image img{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:500px;
+    border-radius:20px;
+    box-shadow:var(--shadow-hover);
+}
+
+.shop-btn{
+    padding:16px 38px;
+    background:var(--marigold);
+    color:var(--ink);
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:-0.01em;
+    transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+    box-shadow:0 10px 24px rgba(255,166,48,.35);
+}
+
+.shop-btn:hover{
+    transform:translateY(-3px);
+    background:var(--marigold-dark);
+    box-shadow:0 14px 30px rgba(232,144,26,.4);
+}
+
+/* ---------------- Sale banner: styled like a coupon ---------------- */
+
+.sale-banner{
+    position:relative;
+    margin:0 8% 10px;
+    padding:28px 40px;
+    text-align:center;
+    background:var(--ink);
+    color:white;
+    border-radius:var(--radius);
+    border:2px dashed rgba(255,255,255,.35);
+}
+
+.sale-banner::before,
+.sale-banner::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:26px;
+    height:26px;
+    background:var(--cloud);
+    border-radius:50%;
+    transform:translateY(-50%);
+}
+
+.sale-banner::before{ left:-13px; }
+.sale-banner::after{ right:-13px; }
+
+.sale-banner h2{
+    color:var(--marigold);
+    font-size:26px;
+    margin-bottom:6px;
+}
+
+.sale-banner p{
+    color:#D9DBEF;
+    font-size:16px;
+}
+
+.sale-banner strong{
+    color:var(--signal);
+}
+
+/* ---------------- Sections ---------------- */
+
+.featured{
+    padding:70px 8%;
+    text-align:center;
+}
+
+.featured h2{
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:20px;
+    color:var(--ink);
+}
+
+.featured p{
+    color:var(--text-soft);
+    font-size:17px;
+}
+
+/* ---------------- Product / info cards ----------------
+   Signature: perforated "ticket stub" cutout at the top,
+   like a real price tag, plus a dashed tear line. */
+
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    background:var(--paper);
+    width:270px;
+    border-radius:4px 4px var(--radius) var(--radius);
+    overflow:visible;
+    box-shadow:var(--shadow);
+    transition:transform .25s ease, box-shadow .25s ease;
+    padding:26px 20px 22px;
+    position:relative;
+    text-align:left;
+    border-top:2px dashed var(--line);
+}
+
+.card::before,
+.card::after{
+    content:"";
+    position:absolute;
+    top:-9px;
+    width:18px;
+    height:18px;
+    background:var(--cloud);
+    border-radius:50%;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+}
+
+.card::before{ left:-9px; }
+.card::after{ right:-9px; }
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-hover);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card h3{
+    margin-top:16px;
+    font-size:18px;
+    font-weight:700;
+    color:var(--ink);
+}
+
+.card p{
+    margin-top:8px;
+    color:var(--mint);
+    font-size:19px;
+    font-weight:700;
+    font-family:'Space Grotesk', sans-serif;
+}
+
+.card button{
+    margin-top:16px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:var(--ink);
+    color:white;
+    cursor:pointer;
+    transition:background .25s ease, transform .15s ease;
+    font-size:15px;
+    font-weight:600;
+}
+
+.card button:hover{
+    background:var(--ink-soft);
+}
+
+.card button:active{
+    transform:scale(.98);
+}
+
+/* Info cards ("Why ShopEasy") read a touch more centered */
+.featured .card{
+    text-align:center;
+}
+
+.featured .card h3{
+    font-size:19px;
+}
+
+.featured .card p{
+    color:var(--text-soft);
+    font-weight:400;
+    font-size:15px;
+    font-family:'Inter', sans-serif;
+}
+
+/* ---------------- Search box (products page) ---------------- */
+
+.search-wrap{
+    display:flex;
+    justify-content:center;
+    margin:24px 0 8px;
+}
+
+.search-input{
+    width:100%;
+    max-width:420px;
+    padding:14px 18px;
+    border-radius:30px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    font-size:15px;
+    font-family:'Inter', sans-serif;
+    box-shadow:var(--shadow);
+    transition:border-color .25s ease, box-shadow .25s ease;
+}
+
+.search-input:focus{
+    outline:none;
+    border-color:var(--marigold);
+    box-shadow:0 0 0 4px rgba(255,166,48,.18);
+}
+
+/* ---------------- Generic buttons (cart page utility buttons etc.) ---------------- */
+
+button{
+    font-family:'Inter', sans-serif;
+}
+
+section button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:var(--ink);
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .25s ease, transform .2s ease;
+}
+
+section button:hover{
+    background:var(--ink-soft);
+    transform:translateY(-2px);
+}
+
+/* Cart page dedicated buttons, targeted by their onclick handler
+   so no id/class changes are needed in the HTML/JS */
+button[onclick*="checkout.html"]{
+    background:var(--marigold);
+    color:var(--ink);
+    font-weight:700;
+}
+
+button[onclick*="checkout.html"]:hover{
+    background:var(--marigold-dark);
+}
+
+button[onclick="clearCart()"]{
+    background:transparent;
+    color:var(--signal);
+    border:2px solid var(--signal);
+}
+
+button[onclick="clearCart()"]:hover{
+    background:var(--signal);
+    color:white;
+}
+
+#total{
+    margin-top:20px;
+    font-size:22px;
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--ink);
+}
+
+/* ---------------- Forms ---------------- */
+
+.form-container{
+    width:440px;
+    max-width:92%;
+    background:var(--paper);
+    margin:70px auto;
+    padding:40px;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    position:relative;
+}
+
+.form-container::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:40px;
+    right:40px;
+    height:4px;
+    background:var(--marigold);
+    border-radius:0 0 6px 6px;
+}
+
+.form-container h2{
+    text-align:center;
+    margin-bottom:28px;
+    color:var(--ink);
+    font-size:28px;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-size:15px;
+    font-family:'Inter', sans-serif;
+    background:var(--cloud);
+    transition:border-color .25s ease, background .25s ease;
+}
+
+.form-container textarea{
+    resize:vertical;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus{
+    outline:none;
+    border-color:var(--marigold);
+    background:var(--paper);
+}
+
+.form-container button{
+    width:100%;
+    margin-top:10px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:var(--marigold);
+    color:var(--ink);
+    font-size:16px;
+    font-weight:700;
+    font-family:'Space Grotesk', sans-serif;
+    cursor:pointer;
+    transition:background .25s ease, transform .2s ease;
+}
+
+.form-container button:hover{
+    background:var(--marigold-dark);
+    transform:translateY(-2px);
+}
+
+.form-container p{
+    text-align:center;
+    margin-top:20px;
+    color:var(--text-soft);
+    font-size:14px;
+}
+
+.form-container p a{
+    color:var(--signal);
+    font-weight:700;
+    text-decoration:none;
+}
+
+.form-container p a:hover{
+    text-decoration:underline;
+}
+
+/* ---------------- Footer ---------------- */
+
+footer{
+    background:var(--ink);
+    color:#D9DBEF;
+    text-align:center;
+    padding:36px 20px;
+    margin-top:60px;
+}
+
+footer h3{
+    color:white;
+    font-size:22px;
+    margin-bottom:6px;
+}
+
+footer p{
+    font-size:14px;
+    color:#B7BAE0;
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+    padding:20px;
+}
+
+nav ul{
+    margin-top:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav ul li{
+    margin:6px 12px;
+}
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+    padding:60px 6%;
+}
+
+.hero-text{
+    width:100%;
+}
+
+.hero-image{
+    width:90%;
+    margin-top:50px;
+}
+
+.hero-image::before,
+.hero-image::after{
+    display:none;
+}
+
+.hero-text h1{
+    font-size:36px;
+}
+
+.form-container{
+    width:90%;
+    padding:28px;
+}
+
+.sale-banner{
+    margin:0 4% 10px;
+}
+
+}

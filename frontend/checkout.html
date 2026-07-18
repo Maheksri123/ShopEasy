@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopEasy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>ShopEasy</h2>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div class="form-container">
+
+    <h2>Checkout</h2>
+
+    <form id="checkoutForm">
+
+        <input type="text" id="customerName" placeholder="Full Name" required>
+
+        <input type="text" id="address" placeholder="Delivery Address" required>
+
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <select id="payment">
+            <option>Cash on Delivery</option>
+            <option>UPI</option>
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+        </select>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+</div>
+
+<script>
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert("🎉 Order Placed Successfully!");
+
+    localStorage.removeItem("cart");
+
+    window.location.href="index.html";
+
+});
+
+</script>
+<script src="js/user.js"></script>
+</body>
+</html>
