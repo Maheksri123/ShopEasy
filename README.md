@@ -1,6 +1,6 @@
 # 🛍️ ShopEasy - MERN E-Commerce Website
 
-ShopEasy is a full-stack e-commerce web application built using the MERN stack. It allows users to register, log in, browse products, search for items, add products to the cart, and place orders through a simple and responsive interface.
+ShopEasy is a full-stack E_commerce web application built using the MERN stack. It allows users to register, log in, browse products, search for items, add products to the cart, and place orders through a simple and responsive interface.
 
 ---
 
